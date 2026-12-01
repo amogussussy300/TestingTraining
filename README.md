@@ -8,6 +8,15 @@
 
 Сначала: `cd TestingTraining`
 
+### 0) Подготовка (на чистой машине)
+
+```powershell
+dotnet build TestingTraining.sln --nologo
+powershell -ExecutionPolicy Bypass -File TestingTraining.E2E\bin\Debug\net9.0\playwright.ps1 install chromium
+```
+
+Сначала собираем решение - без сборки не появится playwright.ps1, через который ставится браузер. Без установленного Chromium E2E-тесты не запустятся.
+
 ### 1) Запуск стенда
 
 ```powershell
@@ -84,6 +93,7 @@ End-to-End тест для всего web-приложения
 Соответственно, имеет два метода:
 
 - `IAsyncLifetime.InitializeAsync` - вызывается при создании объекта этого класса. Создаёт инстанс playwright, выбирает и открывает браузер с параметрами headless=false, инициализирует контекст браузера для трекинга; трекает - Screenshots, Snapshots, Sources.
+  headless=false - браузер открывается с окном, поэтому нужен графический сеанс. В настоящем CI так не запускают, там нужно headless=true.
 - `IAsyncLifetime.DisposeAsync` - вызывается при завершении работы тестовой программы. Сохраняет tracing из контекста, закрывает контекст, браузер, проводит очистку.
 
 **2. Pages.OrderPage** - класс, использующий фикстуру.
